@@ -1,17 +1,58 @@
-# student_grade_tracker_app
+# Student Grade Tracker
 
-A new Flutter project.
+A Flutter app for tracking subjects and their grades. Add subjects with marks,
+see each subject's letter grade, and view a live result summary — all with a
+light/dark theme toggle.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Add Subject** — a validated form (name required, mark must be 0–100).
+- **Subject List** — every subject in a scrollable list showing its name, mark
+  and grade. Swipe a row to delete it.
+- **Summary** — total subjects, average mark and overall grade, updated live as
+  subjects are added or removed.
+- **Light / dark theme** — toggle from the AppBar; both themes are fully custom.
+- **Bottom navigation** — switch between the three screens.
 
-A few resources to get you started if this is your first Flutter project:
+## Grading scale
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Mark    | Grade |
+|---------|-------|
+| 80–100  | A     |
+| 65–79   | B     |
+| 50–64   | C     |
+| 0–49    | F     |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Architecture
+
+State is managed entirely with [`provider`](https://pub.dev/packages/provider)
+(`ChangeNotifier`); there is no `setState` anywhere in the app.
+
+```
+lib/
+├── models/        Subject (name + private mark, grade getter)
+├── providers/     SubjectProvider, ThemeProvider, NavigationProvider
+├── screens/       HomeScreen + Add / List / Summary screens
+├── theme/         Custom light & dark themes, grade color helper
+├── widgets/       Reusable SubjectTile
+└── main.dart      App entry, providers and MaterialApp setup
+```
+
+## Getting started
+
+Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install)
+(Dart 3.12+).
+
+```bash
+# 1. Install dependencies
+flutter pub get
+
+# 2. Run on a connected device or emulator
+flutter run
+```
+
+## Run checks
+
+```bash
+flutter analyze
+```
