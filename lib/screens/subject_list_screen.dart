@@ -4,8 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/subject_provider.dart';
 import '../widgets/subject_tile.dart';
 
-/// Screen 2 — lists every subject in a [ListView.builder]. Each row can be
-/// swiped away to delete it via a [Dismissible].
+/// Screen 2 — lists subjects in a [ListView.builder] with swipe-to-delete.
 class SubjectListScreen extends StatelessWidget {
   const SubjectListScreen({super.key});
 
@@ -23,8 +22,7 @@ class SubjectListScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final subject = subjects[index];
         return Dismissible(
-          // Identity key: each Subject instance is unique, so even subjects
-          // with the same name/mark dismiss independently.
+          // Identity key so duplicate name/mark rows dismiss independently.
           key: ObjectKey(subject),
           direction: DismissDirection.endToStart,
           onDismissed: (_) {
@@ -43,7 +41,7 @@ class SubjectListScreen extends StatelessWidget {
   }
 }
 
-/// Red swipe-to-delete background shown behind a row while dismissing.
+/// Red delete background revealed while swiping a row.
 class _DismissBackground extends StatelessWidget {
   const _DismissBackground();
 
@@ -63,7 +61,7 @@ class _DismissBackground extends StatelessWidget {
   }
 }
 
-/// Friendly placeholder shown when there are no subjects yet.
+/// Shown when there are no subjects yet.
 class _EmptyState extends StatelessWidget {
   const _EmptyState();
 

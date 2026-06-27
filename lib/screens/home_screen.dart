@@ -7,7 +7,7 @@ import 'add_subject_screen.dart';
 import 'subject_list_screen.dart';
 import 'summary_screen.dart';
 
-/// Bundles a tab's title, navigation icons and the screen it shows.
+/// Title, icons and screen for one bottom-navigation tab.
 class _TabItem {
   const _TabItem({
     required this.title,
@@ -22,9 +22,7 @@ class _TabItem {
   final Widget screen;
 }
 
-/// The app shell: hosts the three screens, the bottom navigation bar and the
-/// theme toggle. The selected tab lives in a [NavigationProvider] so no
-/// `setState` is needed here.
+/// App shell: hosts the three screens, the bottom nav and the theme toggle.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -58,7 +56,7 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// Separated so it sits *below* the [NavigationProvider] and can watch it.
+/// Sits below [NavigationProvider] so it can watch the selected tab.
 class _HomeScaffold extends StatelessWidget {
   const _HomeScaffold({required this.tabs});
 
@@ -93,7 +91,7 @@ class _HomeScaffold extends StatelessWidget {
   }
 }
 
-/// AppBar action that flips between light and dark themes.
+/// AppBar action that toggles light/dark mode.
 class _ThemeToggleButton extends StatelessWidget {
   const _ThemeToggleButton();
 

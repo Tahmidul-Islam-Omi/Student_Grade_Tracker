@@ -1,24 +1,16 @@
-/// Represents a single subject with its name and the mark scored in it.
-///
-/// The mark is stored in a private [_mark] field and exposed read-only through
-/// the [mark] getter, so a subject's score cannot be mutated after creation.
+/// A subject with a name and the mark scored in it.
 class Subject {
-  // Keep `mark` as the public constructor parameter (not `this._mark`) so the
-  // private field stays an implementation detail and isn't leaked to callers.
+  // `mark` stays the public constructor param so the private field isn't leaked.
   // ignore: prefer_initializing_formals
   Subject({required this.name, required int mark}) : _mark = mark;
 
-  /// The subject's name (e.g. "Mathematics").
   final String name;
-
-  /// The mark scored in this subject, kept private so it is immutable.
   final int _mark;
 
-  /// Read-only access to the mark.
+  /// Read-only access to the private mark.
   int get mark => _mark;
 
-  /// The letter grade derived from the mark:
-  /// A (>= 80), B (>= 65), C (>= 50), otherwise F.
+  /// Letter grade: A (>=80), B (>=65), C (>=50), else F.
   String get grade {
     if (_mark >= 80) return 'A';
     if (_mark >= 65) return 'B';
@@ -26,6 +18,6 @@ class Subject {
     return 'F';
   }
 
-  /// Whether this subject is a passing one (grade is not F).
+  /// True when the grade is not F.
   bool get isPassing => _mark >= 50;
 }

@@ -5,12 +5,9 @@ import 'package:provider/provider.dart';
 import '../models/subject.dart';
 import '../providers/subject_provider.dart';
 
-/// Screen 1 — a validated form for adding a new subject with its mark.
+/// Screen 1 — a validated form for adding a subject.
 ///
-/// This is a [StatefulWidget] only so the [TextEditingController]s and the
-/// [GlobalKey] can be created once and disposed properly. No `setState` is
-/// used; the new subject is pushed into the [SubjectProvider], which drives the
-/// rest of the UI.
+/// Stateful only to own the controllers and form key (no `setState`).
 class AddSubjectScreen extends StatefulWidget {
   const AddSubjectScreen({super.key});
 
@@ -30,7 +27,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     super.dispose();
   }
 
-  /// Validates that the name is not empty.
   String? _validateName(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Please enter a subject name';
@@ -38,7 +34,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return null;
   }
 
-  /// Validates that the mark is a whole number between 0 and 100.
   String? _validateMark(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Please enter a mark';
@@ -53,7 +48,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
     return null;
   }
 
-  /// Validates the form and, if valid, adds the subject and resets the fields.
+  /// Adds the subject and clears the form when valid.
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
 
@@ -77,8 +72,6 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
       child: Form(
@@ -86,7 +79,7 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Header(theme: theme),
+            const _Header(),
             const SizedBox(height: 24),
             TextFormField(
               controller: _nameController,
@@ -128,12 +121,11 @@ class _AddSubjectScreenState extends State<AddSubjectScreen> {
 
 /// Decorative heading at the top of the form.
 class _Header extends StatelessWidget {
-  const _Header({required this.theme});
-
-  final ThemeData theme;
+  const _Header();
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(

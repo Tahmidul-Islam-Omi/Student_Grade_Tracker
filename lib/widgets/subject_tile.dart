@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../models/subject.dart';
 
-/// A single card showing a subject's name, mark and a colored grade badge.
+/// A card showing a subject's name, mark and a colored grade badge.
 class SubjectTile extends StatelessWidget {
   const SubjectTile({super.key, required this.subject});
 
   final Subject subject;
 
-  /// Maps a grade to a meaningful color drawn from the active [ColorScheme].
+  /// Grade color from the active [ColorScheme].
   Color _gradeColor(ColorScheme scheme) {
     switch (subject.grade) {
       case 'A':
@@ -63,7 +63,7 @@ class SubjectTile extends StatelessWidget {
   }
 }
 
-/// Circular badge displaying the grade letter on a tinted background.
+/// Circular badge showing the grade letter.
 class _GradeBadge extends StatelessWidget {
   const _GradeBadge({required this.grade, required this.color});
 
