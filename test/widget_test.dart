@@ -1,30 +1,30 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:student_grade_tracker_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App launches on the Add Subject screen', (tester) async {
+    await tester.pumpWidget(const StudentGradeTrackerApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // The Add Subject form header and its submit button are visible at startup.
+    expect(find.text('New Subject'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Add Subject'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('Adding a subject shows it in the list', (tester) async {
+    await tester.pumpWidget(const StudentGradeTrackerApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField).first, 'Mathematics');
+    await tester.enterText(find.byType(TextFormField).last, '85');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Add Subject'));
+    await tester.pumpAndSettle();
+
+    // Switch to the Subjects tab and confirm the subject with its A grade.
+    await tester.tap(find.text('Subjects'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mathematics'), findsOneWidget);
+    expect(find.text('A'), findsOneWidget);
   });
 }
