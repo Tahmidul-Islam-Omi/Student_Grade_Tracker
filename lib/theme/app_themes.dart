@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Defines the app's custom light and dark themes.
+/// Custom light & dark themes — electric violet + coral over deep ink surfaces.
 ///
-/// Both themes are built from explicit [ColorScheme]s rather than the default
-/// `ThemeData.light()` / `ThemeData.dark()` factories, so every color the UI
-/// uses originates here and is read back via `Theme.of(context)`.
-///
-/// The identity is deliberately bold: an electric-violet primary paired with a
-/// warm coral accent over deep "ink" surfaces, so the app does not look like a
-/// stock Flutter project.
+/// Built from explicit [ColorScheme]s (no default factories) so every color
+/// comes from `Theme.of(context)`.
 class AppThemes {
   const AppThemes._();
 

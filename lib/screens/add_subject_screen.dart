@@ -125,20 +125,21 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [scheme.primary, scheme.secondary],
+        ),
         borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.school_outlined,
-            size: 40,
-            color: theme.colorScheme.onPrimaryContainer,
-          ),
+          Icon(Icons.school_outlined, size: 40, color: scheme.onPrimary),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -146,16 +147,13 @@ class _Header extends StatelessWidget {
               children: [
                 Text(
                   'New Subject',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                  ),
+                  style: textTheme.titleLarge?.copyWith(color: scheme.onPrimary),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Enter a name and a mark to track its grade.',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer
-                        .withValues(alpha: 0.8),
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: scheme.onPrimary.withValues(alpha: 0.85),
                   ),
                 ),
               ],

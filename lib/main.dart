@@ -28,6 +28,8 @@ class StudentGradeTrackerApp extends StatelessWidget {
             theme: AppThemes.light,
             darkTheme: AppThemes.dark,
             themeMode: themeProvider.themeMode,
+            themeAnimationDuration: const Duration(milliseconds: 400),
+            themeAnimationCurve: Curves.easeInOut,
             home: const HomeScreen(),
           );
         },

@@ -71,9 +71,24 @@ class _HomeScaffold extends StatelessWidget {
         title: Text(tabs[currentIndex].title),
         actions: const [_ThemeToggleButton()],
       ),
-      body: IndexedStack(
-        index: currentIndex,
-        children: [for (final tab in tabs) tab.screen],
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 350),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.04),
+              end: Offset.zero,
+            ).animate(animation),
+            child: child,
+          ),
+        ),
+        child: KeyedSubtree(
+          key: ValueKey(currentIndex),
+          child: tabs[currentIndex].screen,
+        ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
@@ -101,8 +116,18 @@ class _ThemeToggleButton extends StatelessWidget {
 
     return IconButton(
       tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
-      icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
       onPressed: context.read<ThemeProvider>().toggleTheme,
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 350),
+        transitionBuilder: (child, animation) => RotationTransition(
+          turns: Tween<double>(begin: 0.5, end: 1).animate(animation),
+          child: FadeTransition(opacity: animation, child: child),
+        ),
+        child: Icon(
+          isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+          key: ValueKey(isDark),
+        ),
+      ),
     );
   }
 }
