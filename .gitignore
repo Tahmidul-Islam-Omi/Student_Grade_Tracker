@@ -1,3 +1,6 @@
+# Claude Code related
+.claude/
+
 # Miscellaneous
 *.class
 *.log
